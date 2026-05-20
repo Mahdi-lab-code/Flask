@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: flask
+  template: 
+    metadata:
+      labels:
+        app: flask
+    spec:
+      containers:
+      - name: flask
+        ports:
+        - containerPort: 3000
+        image: 
+        env:
+        - name: APP_COLOR
+          valueFrom:
+            configMapKeyRef:
+              name: flask-config
+              key: APP_COLOR
+
+      
