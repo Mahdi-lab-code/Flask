@@ -16,7 +16,7 @@ spec:
       - name: flask
         ports:
         - containerPort: 3000
-        image: 
+        image: houcemdevops/flaskapp:first
         env:
         - name: APP_COLOR
           valueFrom:
